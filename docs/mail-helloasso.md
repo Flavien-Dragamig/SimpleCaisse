@@ -8,7 +8,7 @@ Objet :
 
 Bonjour,
 
-Je coordonne Le Mans Créapolis, l'association des métiers du design en Sarthe. C'est en tenant la caisse de nos événements que j'ai écrit SimpleCaisse, que je publie aujourd'hui en libre et gratuit.
+C'est en tenant la caisse des événements d'une association que j'ai écrit SimpleCaisse, que je publie aujourd'hui en libre et gratuit.
 
 Une page HTML unique, sans installation ni compte, qui fonctionne hors connexion. Elle guide le comptage du fond de caisse coupure par coupure, la saisie des encaissements, le comptage de clôture, puis calcule l'écart entre espèces attendues et comptées. Elle imprime un bordereau à viser et exporte un CSV pour le trésorier.
 
