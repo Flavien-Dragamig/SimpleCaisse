@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rjWYQ3jk46jJQN84wNTcbeexKILoGGNn4/YftI9Cdg0=' 'sha256-e6/Lw0/BIRrAS4IeGegXAfJlM6vO/KNt7qMWexHWkLs='; style-src 'unsafe-inline'; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rjWYQ3jk46jJQN84wNTcbeexKILoGGNn4/YftI9Cdg0=' 'sha256-JaFeqDlQ4uoFFpUZAyrfQ1JX/NQMqfGaJ1dVVCYaRfo='; style-src 'unsafe-inline'; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Suivi de caisse pour les activités associatives : fond de caisse, encaissements, clôture et réconciliation.">
 <meta name="theme-color" content="#1F4E9C">
@@ -1726,6 +1726,18 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 
   /* ================= démarrage ================= */
   EVENTS = load();
+  // L'ancien exemple « Buvette du tournoi », resté tel quel (aucune ligne ajoutée
+  // ou supprimée, ni comptage, ni modification), est remplacé par l'exemple actuel.
+  // Dès qu'on y a touché, il appartient à l'utilisateur et n'est plus remplacé.
+  var remplace = false;
+  EVENTS = EVENTS.map(function (e) {
+    var ids = (e.payments || []).map(function (p) { return p.id; }).join();
+    var intact = e.demo && e.id === "demo" && e.name === "Buvette du tournoi" &&
+      !e.closing && !(e.opening && e.opening.at) && !e.payUrl && ids === "d1,d2,d3,d4,d5,d6";
+    if (intact) remplace = true;
+    return intact ? seedDemo() : e;
+  });
+  if (remplace) saveAll();
   if (!EVENTS.length) {
     EVENTS = migrate();
     if (!EVENTS.length) EVENTS = [seedDemo()];

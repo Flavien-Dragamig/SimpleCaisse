@@ -96,7 +96,7 @@ USB peut avoir été retouché en route. Son empreinte SHA-256 doit être :
 
 <!-- empreinte -->
 ```
-be225abe308a4308b605cd47c42dc5e041bf3e414822455ff03ed9667b2c959c
+6a3414e2979a5adc15e31ce10e1aa7a6b64fb4d887b182aa649f7c14c6c41c5e
 ```
 
 Sous Windows, dans PowerShell, dans le dossier du fichier :
