@@ -2,9 +2,9 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rjWYQ3jk46jJQN84wNTcbeexKILoGGNn4/YftI9Cdg0=' 'sha256-tyOSTPd7KD8N7rAV26eQ8kKWah1x4Rqyz3p6UEbeZ2k='; style-src 'unsafe-inline'; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rjWYQ3jk46jJQN84wNTcbeexKILoGGNn4/YftI9Cdg0=' 'sha256-e6/Lw0/BIRrAS4IeGegXAfJlM6vO/KNt7qMWexHWkLs='; style-src 'unsafe-inline'; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Suivi de caisse pour les activites associatives : fond de caisse, encaissements, cloture et reconciliation.">
+<meta name="description" content="Suivi de caisse pour les activités associatives : fond de caisse, encaissements, clôture et réconciliation.">
 <meta name="theme-color" content="#1F4E9C">
 <title>SimpleCaisse</title>
 <style>
@@ -565,7 +565,7 @@
           <div class="fields">
             <div class="field">
               <label for="fName">Nom de l'événement</label>
-              <input id="fName" type="text" placeholder="Buvette du tournoi, brocante, loto..." autocomplete="off">
+              <input id="fName" type="text" placeholder="Buvette, brocante, loto..." autocomplete="off">
             </div>
             <div class="field">
               <label for="fDate">Date</label>
@@ -884,17 +884,18 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     return {
       id: "demo",
       demo: true,
-      name: "Buvette du tournoi",
+      name: "Événement exemple",
       date: new Date().toISOString().slice(0, 10),
       opening: { counts: [0, 0, 0, 0, 2, 3, 6, 10, 10, 8, 10, 10, 0, 0, 0], at: null },
       closing: null,
       payments: [
         { id: "d1", who: "Table 1", what: "Boissons", cents: 1450, method: "especes" },
-        { id: "d2", who: "Famille Roux", what: "3 repas", cents: 3600, method: "especes" },
-        { id: "d3", who: "M. Bertin", what: "Cotisation 2026", cents: 2500, method: "cheque" },
-        { id: "d4", who: "Stand crêpes", what: "Recette du matin", cents: 8720, method: "especes" },
-        { id: "d5", who: "Épicerie du centre", what: "Achat de glace", cents: -1180, method: "especes" },
-        { id: "d6", who: "Table 4", what: "Tombola", cents: 1500, method: "carte" }
+        { id: "d2", who: "Table 2", what: "Repas", cents: 3600, method: "especes" },
+        { id: "d3", who: "Adhérent", what: "Cotisation", cents: 2500, method: "cheque" },
+        { id: "d4", who: "Stand A", what: "Recette du matin", cents: 8720, method: "especes" },
+        { id: "d5", who: "Fournisseur", what: "Achat de fournitures", cents: -1180, method: "especes" },
+        { id: "d6", who: "Table 3", what: "Tombola", cents: 1500, method: "carte" },
+        { id: "d7", who: "Visiteur", what: "Inscription en ligne", cents: 2200, method: "helloasso" }
       ]
     };
   }

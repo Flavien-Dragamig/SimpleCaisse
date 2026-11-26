@@ -7,9 +7,9 @@ Une seule page HTML, pour tout appareil doté d'un navigateur à jour : tablette
 vieux PC, Mac ou Linux. Testée sur Chrome et Firefox. Aucun compte, aucune installation,
 aucune connexion, rien ne sort de l'appareil.
 
-![Tableau de bord d'un mini marché de Noël : fond de caisse, encaissements, clôture](docs/apercu-evenement.png)
+![Tableau de bord d'un marché de Noël : fond de caisse, encaissements, clôture](docs/apercu-evenement.png)
 
-*Le tableau de bord d'un événement, ici un mini marché de Noël. En haut, les trois étapes de la journée : fond de caisse, encaissements, clôture. En dessous, chaque encaissement avec son moyen de paiement ; l'achat de brioches, en rouge, est une sortie de caisse.*
+*Le tableau de bord d'un événement, ici un marché de Noël. En haut, les trois étapes de la journée : fond de caisse, encaissements, clôture. En dessous, chaque encaissement avec son moyen de paiement ; l'achat de brioches, en rouge, est une sortie de caisse.*
 
 ## Utilisation
 
@@ -26,9 +26,9 @@ Deux entrées :
 
 ## Ce que ça fait
 
-**Réconciliation de fin d'événement.** C'est le coeur de l'outil. Fond de caisse
-+ encaissements en espèces − sorties = espèces attendues, comparées aux espèces
-réellement comptées. L'écart est qualifié (caisse juste, excédent, manquant), avec en
+**Réconciliation de fin d'événement.** C'est le cœur de l'outil. Le fond de caisse, plus
+les encaissements en espèces, moins les sorties, donne les espèces attendues, comparées
+aux espèces réellement comptées. L'écart est qualifié (caisse juste, excédent, manquant), avec en
 regard le chiffre d'affaires tous moyens, les dépenses et le montant à déposer en banque.
 La billetterie en ligne vous dit ce qui a été vendu sur internet ; elle ne vous dit pas
 si la caisse tombe juste. C'est ce chaînon que SimpleCaisse ajoute.
@@ -44,8 +44,8 @@ noms et libellés déjà saisis sont proposés à la frappe suivante.
 
 **Comptage guidé.** Une coupure par écran, du billet de 500 au centime. Chaque billet et
 chaque pièce est dessiné d'après ses proportions réelles, pour aider à reconnaître la
-coupure d'un coup d'œil. On tape le nombre, `Entrée` valide et passe à la suivante, le total se fait seul.
-L'écran est pensé pour qu'un bénévole qui découvre l'outil puisse compter sa caisse sans
+coupure d'un coup d'œil. On tape le nombre, `Entrée` valide et passe à la suivante, le
+total se fait seul. L'écran est pensé pour qu'un bénévole qui découvre l'outil puisse compter sa caisse sans
 formation.
 
 **Paiement en ligne.** Un lien de billetterie ou de paiement (HelloAsso ou autre) par
@@ -57,7 +57,7 @@ formation.
 
 ## Raccourcis clavier
 
-Tout se fait au clavier ou au pavé numérique, sans quitter les mains du comptage.
+Tout se fait au clavier ou au pavé numérique, sans lâcher le comptage pour la souris.
 
 | Écran | Touches |
 |---|---|
@@ -96,7 +96,7 @@ USB peut avoir été retouché en route. Son empreinte SHA-256 doit être :
 
 <!-- empreinte -->
 ```
-da0060ab4c52131f616657d97c21c63b88f88fb3de510b384d2482a826516e19
+be225abe308a4308b605cd47c42dc5e041bf3e414822455ff03ed9667b2c959c
 ```
 
 Sous Windows, dans PowerShell, dans le dossier du fichier :
@@ -110,10 +110,10 @@ actuelle de ce dépôt ; un fichier plus ancien en a une autre, consultable dans
 
 ## Sous le capot
 
-Un fichier de 316 ko, `SimpleCaisse.html`, sans build, sans installation, sans cadriciel. Le code de
-l'application est du HTML, du CSS et du JavaScript sans dépendance, écrit avec Claude Code,
-l'assistant de programmation d'Anthropic. Tout le reste est
-embarqué dans le fichier, ce qui permet à la page de fonctionner à l'identique sans
+Un fichier de 316 ko, `SimpleCaisse.html`, sans build, sans installation, sans cadriciel. Le
+code de l'application est du HTML, du CSS et du JavaScript sans dépendance, écrit avec
+Claude Code, l'assistant de programmation d'Anthropic. Tout le reste est embarqué dans le
+fichier, ce qui permet à la page de fonctionner à l'identique sans
 connexion : aucune requête réseau n'est émise à l'ouverture ni pendant l'usage.
 
 ### Composants intégrés

@@ -60,6 +60,11 @@ validée (`node --check`).
 - Veille concurrentielle faite : rien ne réunit comptage, encaissements et
   réconciliation. Ne pas mettre en avant la calculette de coupures, banale.
 
+Exemple intégré à la page (`seedDemo`) : « Événement exemple », données neutres, sans
+nom de personne ni d'événement réel. Les captures du README montrent un « Marché de
+Noël » anonymisé, généré dans une copie de travail où l'exemple est remplacé (date
+fixée au 12/12/2026), CSP retirée pour la capture.
+
 Navigateurs testés : Chrome et Firefox (confirmé par Flavien le 26/11/2026).
 Safari et Edge non testés, le README ne les cite pas.
 
