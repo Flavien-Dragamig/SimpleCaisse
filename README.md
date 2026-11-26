@@ -1,13 +1,15 @@
 # SimpleCaisse
 
-Le bordereau de caisse d'un événement associatif, de l'ouverture à la reddition de comptes.
-Fond de caisse, encaissements de la journée, comptage de clôture, écart de caisse justifié
-et signé. Buvette, brocante, loto, kermesse.
+La caisse d'un événement associatif, du fond de caisse au comptage de fin de journée.
+Buvette, brocante, loto, kermesse, marché de Noël.
 
-Une seule page HTML : aucun compte, aucune installation, aucune connexion, rien qui sorte
-de l'appareil.
+Une seule page HTML, pour tout appareil doté d'un navigateur à jour : tablette, téléphone,
+vieux PC, Mac ou Linux. Testée sur Chrome et Firefox. Aucun compte, aucune installation,
+aucune connexion, rien ne sort de l'appareil.
 
-![Suivi d'un événement](docs/apercu-evenement.png)
+![Tableau de bord d'un mini marché de Noël : fond de caisse, encaissements, clôture](docs/apercu-evenement.png)
+
+*Le tableau de bord d'un événement, ici un mini marché de Noël. En haut, les trois étapes de la journée : fond de caisse, encaissements, clôture. En dessous, chaque encaissement avec son moyen de paiement ; l'achat de brioches, en rouge, est une sortie de caisse.*
 
 ## Utilisation
 
@@ -29,7 +31,7 @@ Deux entrées :
 réellement comptées. L'écart est qualifié (caisse juste, excédent, manquant), avec en
 regard le chiffre d'affaires tous moyens, les dépenses et le montant à déposer en banque.
 La billetterie en ligne vous dit ce qui a été vendu sur internet ; elle ne vous dit pas
-si la caisse tombe juste. C'est ce chaînon qui manque partout.
+si la caisse tombe juste. C'est ce chaînon que SimpleCaisse ajoute.
 
 **Justificatif signé.** Impression avec cases de visa (comptée par, vérifiée par) et export
 CSV, prêt à ouvrir dans un tableur français : l'événement complet, ou le seul comptage quand
@@ -41,14 +43,17 @@ carte, chèque, HelloAsso, autre). Un montant négatif compte comme une sortie d
 noms et libellés déjà saisis sont proposés à la frappe suivante.
 
 **Comptage guidé.** Une coupure par écran, du billet de 500 au centime. Chaque billet et
-chaque pièce est dessiné à l'échelle de ses dimensions réelles, on reconnaît la coupure
-sans lire. On tape le nombre, `Entrée` valide et passe à la suivante, le total se fait seul.
-Un bénévole qui n'a jamais vu l'outil compte sa caisse sans explication.
+chaque pièce est dessiné d'après ses proportions réelles, pour aider à reconnaître la
+coupure d'un coup d'œil. On tape le nombre, `Entrée` valide et passe à la suivante, le total se fait seul.
+L'écran est pensé pour qu'un bénévole qui découvre l'outil puisse compter sa caisse sans
+formation.
 
 **Paiement en ligne.** Un lien de billetterie ou de paiement (HelloAsso ou autre) par
 événement, affichable en QR code plein écran à poser sur la table, imprimable en affichette.
 
-![Écran de comptage](docs/apercu-comptage.png)
+![Comptage des billets de 20 € : 7 billets, soit 140 €](docs/apercu-comptage.png)
+
+*Le comptage guidé, une coupure par écran : ici les billets de 20 €, cinquième coupure sur quinze. On tape le nombre de billets, le montant se calcule, `Entrée` passe à la coupure suivante.*
 
 ## Raccourcis clavier
 
@@ -69,10 +74,45 @@ Tout reste dans le navigateur de l'appareil (`localStorage`). Rien n'est envoyé
 il n'y a ni serveur ni statistiques. Effacer les données du site efface les événements :
 exportez le CSV pour conserver une trace.
 
+## Sécurité
+
+**Rien ne sort de la page, et ce n'est pas qu'une promesse : c'est le navigateur qui
+l'impose.** En tête de `SimpleCaisse.html`, une règle de sécurité (Content Security Policy)
+interdit à la page toute connexion réseau et tout envoi de formulaire. Elle n'autorise que
+les deux scripts de la page, identifiés par leur empreinte : un script glissé dans la page
+sans toucher à cette règle est refusé par le navigateur. Et une copie dont on aurait
+modifié la règle ou le code se repère à son empreinte, ci-dessous.
+
+- **Rien à installer.** Une page HTML n'a accès ni aux fichiers de l'ordinateur ni au
+  système. Elle tourne dans le navigateur, comme n'importe quel site.
+- **Code lisible.** Pas d'exécutable, pas de code compilé : tout le fichier s'ouvre dans un
+  éditeur de texte, et chaque modification est visible dans l'historique de ce dépôt.
+- **Bibliothèque QR vérifiée.** Le code de qrcode-generator intégré est identique, octet pour
+  octet, au `qrcode.min.js` 1.4.4 publié par cdnjs, et produit exactement les mêmes QR codes
+  que le code source officiel publié sur npm.
+
+**Vérifier qu'une copie n'a pas été modifiée.** Un fichier reçu par courriel ou sur une clé
+USB peut avoir été retouché en route. Son empreinte SHA-256 doit être :
+
+<!-- empreinte -->
+```
+da0060ab4c52131f616657d97c21c63b88f88fb3de510b384d2482a826516e19
+```
+
+Sous Windows, dans PowerShell, dans le dossier du fichier :
+
+```powershell
+(Get-FileHash SimpleCaisse.html).Hash.ToLower()
+```
+
+Sous macOS ou Linux : `shasum -a 256 SimpleCaisse.html`. L'empreinte vaut pour la version
+actuelle de ce dépôt ; un fichier plus ancien en a une autre, consultable dans l'historique.
+
 ## Sous le capot
 
 Un fichier de 316 ko, `SimpleCaisse.html`, sans build, sans installation, sans cadriciel. Le code de
-l'application est du HTML, du CSS et du JavaScript écrits à la main. Tout le reste est
+l'application est du HTML, du CSS et du JavaScript sans dépendance, écrit avec Claude Code,
+l'assistant de programmation d'Anthropic. Tout le reste est
 embarqué dans le fichier, ce qui permet à la page de fonctionner à l'identique sans
 connexion : aucune requête réseau n'est émise à l'ouverture ni pendant l'usage.
 
@@ -87,6 +127,11 @@ connexion : aucune requête réseau n'est émise à l'ouverture ni pendant l'usa
 
 Les polices sont incluses en woff2 base64, restreintes au sous-ensemble latin. Les billets,
 les pièces et les QR codes sont dessinés en SVG par la page, sans image externe.
+
+Pour modifier la page : après chaque changement de `SimpleCaisse.html`, lancez
+`python outils/securite.py`. Il met à jour les empreintes des scripts dans la règle de
+sécurité, sans quoi le navigateur refuse d'exécuter la page, et l'empreinte du fichier
+indiquée plus haut.
 
 ## Licence
 

@@ -60,6 +60,28 @@ validée (`node --check`).
 - Veille concurrentielle faite : rien ne réunit comptage, encaissements et
   réconciliation. Ne pas mettre en avant la calculette de coupures, banale.
 
+Navigateurs testés : Chrome et Firefox (confirmé par Flavien le 26/11/2026).
+Safari et Edge non testés, le README ne les cite pas.
+
+## Sécurité
+- CSP en `<meta>` en tête de `SimpleCaisse.html` : `default-src 'none'`, scripts
+  autorisés par empreinte SHA-256 (pas de `'unsafe-inline'` pour les scripts),
+  `connect-src 'none'`, `form-action 'none'`, `base-uri 'none'`, polices en `data:`.
+  `index.html` a sa propre CSP minimale.
+- **Après toute modification de `SimpleCaisse.html` : `python outils/securite.py`.**
+  Le script recalcule les empreintes des scripts dans la CSP et l'empreinte SHA-256
+  du fichier affichée dans le README (calculées en fins de ligne LF, comme dans le
+  dépôt). Sans ça, la page ne s'exécute plus (scripts refusés). `--check` vérifie
+  seulement.
+- qrcode-generator vérifié le 26/11/2026 : la ligne 774 est identique octet pour
+  octet au `qrcode.min.js` 1.4.4 de cdnjs (SRI sha512-ZDSPMa/JM1D+…), et donne des
+  sorties identiques au `qrcode.js` + `qrcode_UTF8.js` de l'archive npm officielle
+  (intégrité sha512 vérifiée) sur 28 cas de test.
+- Testé dans Chromium avec la CSP : redirection `index.html`, polices, saisie,
+  QR, comptage, clôture, contenu de l'export CSV. Aucune violation CSP hors tests
+  volontaires (`fetch` bloqué). Téléchargement réel du CSV et impression non
+  rejoués.
+
 ## Suite (raffinage)
 - Points ouverts : export CSV fichier, plusieurs caisses en parallèle sur un même
   événement, verrouillage d'un événement clôturé, hébergement (GitHub Pages ?).

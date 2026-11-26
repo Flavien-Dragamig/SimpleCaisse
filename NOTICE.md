@@ -8,7 +8,8 @@ embarque les composants suivants, chacun sous sa propre licence.
 Kazuhiko Arase, licence MIT.
 https://github.com/kazuhikoarase/qrcode-generator
 
-Utilisé pour produire le QR code du lien de paiement en ligne.
+Utilisé pour produire le QR code du lien de paiement en ligne. Version minifiée
+`qrcode.min.js` publiée par cdnjs, intégrée sans modification.
 
 ## Polices
 
